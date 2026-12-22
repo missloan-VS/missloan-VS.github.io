@@ -267,10 +267,11 @@ const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const form=id=>'https://forms.gle/'+id;
 const done=(c,i)=>P[c.id]&&P[c.id]['b'+(i+1)];
-const pct=c=>c.L?Math.round(c.L.filter((_,i)=>done(c,i)).length/c.L.length*100):0;
+const pct=c=>{if(c.ln){let n=0;try{const q=JSON.parse(localStorage.getItem('hlvs-ln')||'{}')[c.code]||{};n=Object.keys(q).length}catch(e){}return Math.round(n/c.nb*100)}
+return c.L?Math.round(c.L.filter((_,i)=>done(c,i)).length/c.L.length*100):0};
 let filter='Tất cả',view={};
 
-function card(c){const p=pct(c);return `<a class="card" href="#${c.id}"><div class="cover" style="background:${c.bg}"><span class="code">${c.code}</span>${c.L||c.ln?'':'<span class="soon">Sắp có bài học</span>'}${ICON[c.ic]}</div><div class="cbody"><span class="tag">${c.g}</span><h3>${c.name}</h3><div class="meta"><span>${c.ln?c.nb+' bài':(c.L?c.L.length+' bài':'Đang soạn')}</span><span>${c.ln?c.gio:'24 tiết'}</span></div><div class="prog"><div class="bar"><i style="width:${p}%"></i></div>${p}%</div><span class="go">${c.L?(p?'Học tiếp':'Vào học ngay'):'Xem khóa học'} ›</span></div></a>`}
+function card(c){const p=pct(c);return `<a class="card" href="#${c.id}"><div class="cover" style="background:${c.bg}"><span class="code">${c.code}</span>${c.L||c.ln?'':'<span class="soon">Sắp có bài học</span>'}${ICON[c.ic]}</div><div class="cbody"><span class="tag">${c.g}</span><h3>${c.name}</h3><div class="meta"><span>${c.ln?c.nb+' bài':(c.L?c.L.length+' bài':'Đang soạn')}</span><span>${c.ln?c.gio:'24 tiết'}</span></div><div class="prog"><div class="bar"><i style="width:${p}%"></i></div>${p}%</div><span class="go">${c.L||c.ln?(p?'Học tiếp':'Vào học ngay'):'Xem khóa học'} ›</span></div></a>`}
 
 function home(mine){
 const gs=['Tất cả','Khóa dài hạn','Nuôi cấy','Nhuộm soi','Huyết thanh học','Kháng sinh đồ'];
