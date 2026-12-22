@@ -17,7 +17,7 @@ function load(code, cb) {
   if (DATA[code]) return cb(DATA[code]);
   app.innerHTML = '<div class="wrap" style="padding:40px 16px">Đang mở học liệu…</div>';
   const s = document.createElement('script');
-  s.src = 'hl-' + code.toLowerCase() + '.js';
+  s.src = 'hl-' + code.toLowerCase() + '.js?v=2';
   s.onload = () => { DATA[code] = window['HL_' + code]; cb(DATA[code]) };
   s.onerror = () => { app.innerHTML = '<div class="wrap" style="padding:40px 16px"><p>Chưa tải được học liệu của khóa này. Bạn kiểm tra lại mạng rồi mở lại trang.</p><p><a class="btn ghost" href="#trang-chu">Về thư viện</a></p></div>' };
   document.head.appendChild(s);
