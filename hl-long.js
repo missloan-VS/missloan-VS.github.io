@@ -17,7 +17,7 @@ function load(code, cb) {
   if (DATA[code]) return cb(DATA[code]);
   app.innerHTML = '<div class="wrap" style="padding:40px 16px">Đang mở học liệu…</div>';
   const s = document.createElement('script');
-  s.src = 'hl-' + code.toLowerCase() + '.js?v=2';
+  s.src = 'hl-' + code.toLowerCase() + '.js?v=3';
   s.onload = () => { DATA[code] = window['HL_' + code]; cb(DATA[code]) };
   s.onerror = () => { app.innerHTML = '<div class="wrap" style="padding:40px 16px"><p>Chưa tải được học liệu của khóa này. Bạn kiểm tra lại mạng rồi mở lại trang.</p><p><a class="btn ghost" href="#trang-chu">Về thư viện</a></p></div>' };
   document.head.appendChild(s);
@@ -44,7 +44,8 @@ function course(d) {
 <h2 class="chh">Bảng kiểm thực hành</h2>` +
   d.bk.map((b, i) => `<a class="les" href="#${id}-k${i + 1}"><span class="num" style="background:var(--ok);color:#fff">✓</span><span><small>Bảng kiểm</small><h3>${esc(b[0])}</h3></span><span class="score">${b[2].length} bước</span></a>`).join('') +
   `<p class="note">Học liệu bám theo chương trình đào tạo QTQL.VS.07-BM04 của khóa. Tiến độ lưu trên chính điện thoại hoặc máy tính đang dùng.</p>`;
-  app.innerHTML = `<section class="chead" style="background:${d.bg}"><div class="wrap"><a class="back" href="#trang-chu">‹ Thư viện</a><h1>${d.code} · ${esc(d.name)}</h1><p>${esc(d.sub)}</p></div></section><div class="wrap"><div class="lessons">${body}${extra}</div></div>`;
+  const top = `<a class="les" href="#${id}-ct" style="border:2px solid var(--amb)"><span class="num" style="background:var(--amb);color:#1d1719">CT</span><span><small>Đọc trước khi học</small><h3>Chương trình đào tạo của khóa (QTQL.VS.07-BM04)</h3></span><span class="score">›</span></a>`;
+  app.innerHTML = `<section class="chead" style="background:${d.bg}"><div class="wrap"><a class="back" href="#trang-chu">‹ Thư viện</a><h1>${d.code} · ${esc(d.name)}</h1><p>${esc(d.sub)}</p></div></section><div class="wrap"><div class="lessons">${top}${body}${extra}</div></div>`;
 }
 
 /* ------------------------------- một bài -------------------------------- */
@@ -113,6 +114,35 @@ function bangkiem(d, i) {
   });
 }
 
+/* ------------------------- chương trình đào tạo -------------------------- */
+function chuongtrinh(d) {
+  const id = d.code.toLowerCase();
+  const show = () => {
+    const c = window.HL_CT && window.HL_CT[d.code];
+    if (!c) return course(d);
+    const br = t => esc(t).replace(/\n/g, '<br>');
+    const tbl = `<div class="scroll"><table><thead><tr><th>STT</th><th>Nội dung đào tạo</th><th>Giờ / ngày</th><th>Giảng viên</th></tr></thead><tbody>${
+      c.rows.map(r => r[0] === 'vt'
+        ? `<tr><td colspan="4" style="background:var(--vio2);font-weight:700">${br(r[1])}</td></tr>`
+        : `<tr>${r.map((x, i) => `<td${i === 1 ? ' style="min-width:220px"' : ''}>${br(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    let h = `<div class="lhead"><div class="wrap"><a class="back" href="#${id}">‹ ${d.code}</a></div></div><div class="lbody">
+<div class="kick">Chương trình đào tạo nội bộ · QTQL.VS.07-BM04</div><h1>${esc(c.title)}</h1><div class="sec">`;
+    c.p.forEach(t => {
+      h += /^\d\.\s/.test(t) ? `<h2>${esc(t.split(':')[0])}</h2>${t.includes(':') && t.split(':').slice(1).join(':').trim() ? `<p>${esc(t.split(':').slice(1).join(':').trim())}</p>` : ''}`
+         : t.startsWith('- ') ? `<ul><li>${esc(t.slice(2))}</li></ul>` : `<p>${esc(t)}</p>`;
+      if (t.startsWith('5.')) h += tbl;
+    });
+    h += `</div><p style="margin-top:22px">${esc(c.sign[0])}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin-top:8px"><div><b>${esc(c.sign[1])}</b><br><br>${esc(c.sign[2])}</div><div><b>${esc(c.sign[3])}</b><br><br>${esc(c.sign[4])}</div></div>
+<p class="note" style="margin-top:22px">Nguồn: ${esc(c.src)}, Khoa Vi sinh, BVĐK Hoà Bình. Danh sách học viên không đưa lên trang.</p>
+<div class="next"><a class="btn" href="#${id}-b1">Vào bài 1 ›</a><a class="btn ghost" href="#${id}">Danh sách bài</a></div></div>`;
+    app.innerHTML = h; scrollTo(0, 0);
+  };
+  if (window.HL_CT) return show();
+  const s = document.createElement('script');
+  s.src = 'hl-ct.js?v=1'; s.onload = show; s.onerror = () => course(d);
+  document.head.appendChild(s);
+}
+
 /* -------------------------------- router -------------------------------- */
 function go(cEntry, part) {
   const code = cEntry.id.toUpperCase();
@@ -120,6 +150,7 @@ function go(cEntry, part) {
     if (!d) return;
     if (!part) return course(d);
     let m;
+    if (part === 'ct') return chuongtrinh(d);
     if (part === 'dv' || part === 'dr') return de(d, part);
     if ((m = part.match(/^k(\d+)$/))) return bangkiem(d, +m[1]);
     if ((m = part.match(/^b(\d+)$/))) return lesson(d, +m[1]);

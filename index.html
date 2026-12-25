@@ -49,7 +49,7 @@ a{color:inherit}
 .lbody .check ol{margin:0;padding-left:22px}
 .lbody .check li{padding:4px 0}
 </style>
-<script src="hl-long.js?v=2"></script>
+<script src="hl-long.js?v=3"></script>
 
 <style>
 .hero{background:var(--vio);color:#fff}
@@ -180,7 +180,7 @@ const C=[
 {id:'k09',code:'K09',g:'Huyết thanh học',name:'Kỹ thuật xét nghiệm huyết thanh học',ic:'tube',bg:'#2d4f9e',f:['KyNp5s5TVfMrmPYN6','DH7VNJRZ1LvpXHam9','mEysJ8DbJCvZkyw28','LDnZgVd5LWm9p2a47']},
 {id:'k10',code:'K10',g:'Kháng sinh đồ',name:'Kỹ thuật kháng sinh đồ (vi khuẩn hiếu kỵ khí tùy tiện)',ic:'disk',bg:'#3c3c78',f:['tJHpA2zwTNCDP4yy9','vCgj6VSNvMHtqznHA','69b6j6vFHvfU7bCs9','vKqxbrLUth7ozsUh6']},
 {id:'c01',code:'C01',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh cơ bản (01 tháng)',ic:'slide',bg:'#b3202a',ln:1,nb:22,gio:'160 giờ'},
-{id:'c02',code:'C02',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh nâng cao (03 tháng)',ic:'tube',bg:'#5b2a86',ln:1,nb:30,gio:'456 giờ'}
+{id:'c02',code:'C02',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh nâng cao (03 tháng)',ic:'tube',bg:'#5b2a86',ln:1,nb:30,gio:'480 giờ'}
 ];
 const FL=['Đăng ký học','Điểm danh','Test đầu vào','Test đầu ra'];
 
@@ -331,7 +331,7 @@ const h=(location.hash||'').slice(1).toLowerCase();
 document.getElementById('n-home').className=h===''||h==='trang-chu'?'on':'';
 document.getElementById('n-learn').className=h==='dang-hoc'?'on':'';
 if(h==='dang-hoc')return home(true);
-const m=h.match(/^([kc]\d\d)(?:-(b\d+|on|dv|dr|k\d+))?$/);
+const m=h.match(/^([kc]\d\d)(?:-(b\d+|on|dv|dr|ct|k\d+))?$/);
 const c=m&&C.find(x=>x.id===m[1]);
 if(!c){home();return}
 if(c.ln)return LN.go(c,m[2]);
