@@ -3,6 +3,7 @@
 window.LN = (function () {
 const app = document.getElementById('app');
 const DATA = {};
+let ENTRY = null;             // mục của khóa trong danh sách ở index.html
 const esc = s => String(s).replace(/[<>&]/g, m => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]));
 const LSK = 'hlvs-ln';
 let P = {}; try { P = JSON.parse(localStorage.getItem(LSK) || '{}') } catch (e) {}
@@ -45,7 +46,7 @@ function course(d) {
   d.bk.map((b, i) => `<a class="les" href="#${id}-k${i + 1}"><span class="num" style="background:var(--ok);color:#fff">✓</span><span><small>Bảng kiểm</small><h3>${esc(b[0])}</h3></span><span class="score">${b[2].length} bước</span></a>`).join('') +
   `<p class="note">Học liệu bám theo chương trình đào tạo QTQL.VS.07-BM04 của khóa. Tiến độ lưu trên chính điện thoại hoặc máy tính đang dùng.</p>`;
   const top = `<a class="les" href="#${id}-ct" style="border:2px solid var(--amb)"><span class="num" style="background:var(--amb);color:#1d1719">CT</span><span><small>Đọc trước khi học</small><h3>Chương trình đào tạo của khóa</h3></span><span class="score">›</span></a>`;
-  app.innerHTML = `<section class="chead" style="background:${d.bg}"><div class="wrap"><a class="back" href="#trang-chu">‹ Thư viện</a><h1>${d.code} · ${esc(d.name)}</h1><p>${esc(d.sub)}</p></div></section><div class="wrap"><div class="lessons">${top}${body}${extra}</div></div>`;
+  app.innerHTML = `<section class="chead" style="background:${d.bg}"><div class="wrap"><a class="back" href="#trang-chu">‹ Thư viện</a><h1>${d.code} · ${esc(d.name)}</h1><p>${esc(d.sub)}</p></div></section><div class="wrap">${ENTRY ? window.ghiChuGio(ENTRY) : ''}<div class="lessons">${top}${body}${extra}</div></div>`;
 }
 
 /* ------------------------------- một bài -------------------------------- */
@@ -169,6 +170,7 @@ function lichhoc(d) {
 
 /* -------------------------------- router -------------------------------- */
 function go(cEntry, part) {
+  ENTRY = cEntry;
   const code = cEntry.id.toUpperCase();
   load(code, d => {
     if (!d) return;

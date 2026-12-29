@@ -49,7 +49,7 @@ a{color:inherit}
 .lbody .check ol{margin:0;padding-left:22px}
 .lbody .check li{padding:4px 0}
 </style>
-<script src="hl-long.js?v=4"></script>
+<script src="hl-long.js?v=5"></script>
 
 <style>
 .hero{background:var(--vio);color:#fff}
@@ -98,6 +98,9 @@ a{color:inherit}
 .les small{color:var(--mute);font-size:14px}
 .score{font-weight:700;font-size:14px;white-space:nowrap}
 .note{font-size:13px;color:var(--mute)}
+.gio-c{font-size:13.5px;color:var(--mute);line-height:1.45}
+.gio{margin:18px 0 0;padding:12px 14px;background:var(--panel);color:var(--ink);border-left:4px solid var(--amb);border-radius:8px;font-size:15px;line-height:1.5}
+.gio small{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 </style>
 
 <style>
@@ -169,18 +172,18 @@ disk:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/><ci
 };
 
 const C=[
-{id:'k01',code:'K01',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm máu',ic:'bottle',bg:'#b3202a',f:['FtgVQCSySQpxgbA77','TyCYtPjx5qVfqjDt9','J1EzxTyo61Nq9GWF7','2fnH3iqkmTR7Nf8m7']},
-{id:'k02',code:'K02',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm mủ',ic:'dish',bg:'#c2531c',f:['8VCAYyR1t55CNzAk7','jzhmqF4oR9v7aveo9','G6SNrDmrKiCnPC2w5','CMVofgKNenDbM13E6']},
-{id:'k03',code:'K03',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm hô hấp',ic:'dish',bg:'#1f6f8b',f:['H4L12eX3SeDfLoJC6','uBjjMJ449XQbauAGA','LM3DEYW8PEAEGp1F6','s5G1KvooxwBBM5Rm8']},
-{id:'k04',code:'K04',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm nước tiểu',ic:'tube',bg:'#a77b06',f:['Js62m9xX1QSDJmKC9','jEzpxwfmPwWbDn318','1ejndY1A74DKinEG7','w7TFxJwiNoBFFC5S9']},
-{id:'k05',code:'K05',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm dịch',ic:'tube',bg:'#2f7d5b',f:['N7ENSmcbW8We937x8','VZKxWmubocjAyHZs7','b13iBbbrzXM5NDu49','cYhoad84demjwhBF7']},
-{id:'k06',code:'K06',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi nấm',ic:'dish',bg:'#6b5a2a',f:['rZX8Uz3vAqDcsb8T7','9g4dCYJ9XD4n2aHU6','Fb32293mFYdijnkv6','pBoJajQYCzZakGGR9']},
-{id:'k07',code:'K07',g:'Nhuộm soi',name:'Kỹ thuật nhuộm Gram',ic:'slide',bg:'#5b2a86',f:['RAbtZu8CnS8bn8meA','4tYykM3yUfsgtevZ8','DNMyd1VCxwRjW4K9A','UUFD5Y8WdqC2jSSv7']},
-{id:'k08',code:'K08',g:'Nhuộm soi',name:'Kỹ thuật nhuộm AFB Ziehl-Neelsen',ic:'slide',bg:'#8a1f4f',f:['rdgGdy4MbMT9BWsb8','8YaoUZ6ne5ndgFqn7','FuWw5kvXShQ94TuR7','73Z7zjY5STAUyuaf8']},
-{id:'k09',code:'K09',g:'Huyết thanh học',name:'Kỹ thuật xét nghiệm huyết thanh học',ic:'tube',bg:'#2d4f9e',f:['KyNp5s5TVfMrmPYN6','DH7VNJRZ1LvpXHam9','mEysJ8DbJCvZkyw28','LDnZgVd5LWm9p2a47']},
-{id:'k10',code:'K10',g:'Kháng sinh đồ',name:'Kỹ thuật kháng sinh đồ (vi khuẩn hiếu kỵ khí tùy tiện)',ic:'disk',bg:'#3c3c78',f:['tJHpA2zwTNCDP4yy9','vCgj6VSNvMHtqznHA','69b6j6vFHvfU7bCs9','vKqxbrLUth7ozsUh6']},
-{id:'c01',code:'C01',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh cơ bản (01 tháng)',ic:'slide',bg:'#b3202a',ln:1,nb:22,gio:'160 giờ'},
-{id:'c02',code:'C02',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh nâng cao (03 tháng)',ic:'tube',bg:'#5b2a86',ln:1,nb:30,gio:'480 giờ'}
+{id:'k01',tong:24,lt:9,th:15,code:'K01',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm máu',ic:'bottle',bg:'#b3202a',f:['FtgVQCSySQpxgbA77','TyCYtPjx5qVfqjDt9','J1EzxTyo61Nq9GWF7','2fnH3iqkmTR7Nf8m7']},
+{id:'k02',tong:24,lt:9,th:15,code:'K02',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm mủ',ic:'dish',bg:'#c2531c',f:['8VCAYyR1t55CNzAk7','jzhmqF4oR9v7aveo9','G6SNrDmrKiCnPC2w5','CMVofgKNenDbM13E6']},
+{id:'k03',tong:24,lt:9,th:15,code:'K03',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm hô hấp',ic:'dish',bg:'#1f6f8b',f:['H4L12eX3SeDfLoJC6','uBjjMJ449XQbauAGA','LM3DEYW8PEAEGp1F6','s5G1KvooxwBBM5Rm8']},
+{id:'k04',tong:24,lt:9,th:15,code:'K04',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm nước tiểu',ic:'tube',bg:'#a77b06',f:['Js62m9xX1QSDJmKC9','jEzpxwfmPwWbDn318','1ejndY1A74DKinEG7','w7TFxJwiNoBFFC5S9']},
+{id:'k05',tong:24,lt:9,th:15,code:'K05',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi khuẩn từ bệnh phẩm dịch',ic:'tube',bg:'#2f7d5b',f:['N7ENSmcbW8We937x8','VZKxWmubocjAyHZs7','b13iBbbrzXM5NDu49','cYhoad84demjwhBF7']},
+{id:'k06',tong:24,lt:9,th:15,code:'K06',g:'Nuôi cấy',name:'Nuôi cấy và định danh vi nấm',ic:'dish',bg:'#6b5a2a',f:['rZX8Uz3vAqDcsb8T7','9g4dCYJ9XD4n2aHU6','Fb32293mFYdijnkv6','pBoJajQYCzZakGGR9']},
+{id:'k07',tong:24,lt:9,th:15,code:'K07',g:'Nhuộm soi',name:'Kỹ thuật nhuộm Gram',ic:'slide',bg:'#5b2a86',f:['RAbtZu8CnS8bn8meA','4tYykM3yUfsgtevZ8','DNMyd1VCxwRjW4K9A','UUFD5Y8WdqC2jSSv7']},
+{id:'k08',tong:24,lt:9,th:14,them:'khai giảng, bế giảng 1 tiết',code:'K08',g:'Nhuộm soi',name:'Kỹ thuật nhuộm AFB Ziehl-Neelsen',ic:'slide',bg:'#8a1f4f',f:['rdgGdy4MbMT9BWsb8','8YaoUZ6ne5ndgFqn7','FuWw5kvXShQ94TuR7','73Z7zjY5STAUyuaf8']},
+{id:'k09',tong:24,lt:9,th:15,code:'K09',g:'Huyết thanh học',name:'Kỹ thuật xét nghiệm huyết thanh học',ic:'tube',bg:'#2d4f9e',f:['KyNp5s5TVfMrmPYN6','DH7VNJRZ1LvpXHam9','mEysJ8DbJCvZkyw28','LDnZgVd5LWm9p2a47']},
+{id:'k10',tong:24,lt:9,th:15,code:'K10',g:'Kháng sinh đồ',name:'Kỹ thuật kháng sinh đồ (vi khuẩn hiếu kỵ khí tùy tiện)',ic:'disk',bg:'#3c3c78',f:['tJHpA2zwTNCDP4yy9','vCgj6VSNvMHtqznHA','69b6j6vFHvfU7bCs9','vKqxbrLUth7ozsUh6']},
+{id:'c01',code:'C01',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh cơ bản (01 tháng)',ic:'slide',bg:'#b3202a',ln:1,nb:22,gio:'160 giờ',dv:'giờ',tong:160,lt:37,th:123,gc:'Tính theo lịch học của lớp (BM04). Chương trình đào tạo liên tục của khóa phân bổ 160 tiết: lý thuyết 43 tiết, thực hành 117 tiết.'},
+{id:'c02',code:'C02',g:'Khóa dài hạn',name:'Kỹ thuật xét nghiệm vi sinh nâng cao (03 tháng)',ic:'tube',bg:'#5b2a86',ln:1,nb:30,gio:'480 giờ',dv:'giờ',tong:480,lt:122,th:358,gc:'Tính theo lịch học của lớp (BM04).'}
 ];
 const FL=['Đăng ký học','Điểm danh','Test đầu vào','Test đầu ra'];
 
@@ -271,7 +274,11 @@ const pct=c=>{if(c.ln){let n=0;try{const q=JSON.parse(localStorage.getItem('hlvs
 return c.L?Math.round(c.L.filter((_,i)=>done(c,i)).length/c.L.length*100):0};
 let filter='Tất cả',view={};
 
-function card(c){const p=pct(c);return `<a class="card" href="#${c.id}"><div class="cover" style="background:${c.bg}"><span class="code">${c.code}</span>${c.L||c.ln?'':'<span class="soon">Sắp có bài học</span>'}${ICON[c.ic]}</div><div class="cbody"><span class="tag">${c.g}</span><h3>${c.name}</h3><div class="meta"><span>${c.ln?c.nb+' bài':(c.L?c.L.length+' bài':'Đang soạn')}</span><span>${c.ln?c.gio:'24 tiết'}</span></div><div class="prog"><div class="bar"><i style="width:${p}%"></i></div>${p}%</div><span class="go">${c.L||c.ln?(p?'Học tiếp':'Vào học ngay'):'Xem khóa học'} ›</span></div></a>`}
+/* Ghi chú tổng số tiết/giờ lý thuyết, thực hành của khóa */
+const gioTxt=c=>{const u=c.dv||'tiết';return `Lý thuyết <b>${c.lt} ${u}</b> · Thực hành <b>${c.th} ${u}</b>${c.them?' · '+c.them[0].toUpperCase()+c.them.slice(1):''}`};
+window.ghiChuGio=c=>`<div class="gio"><b>Ghi chú:</b> Tổng ${c.tong} ${c.dv||'tiết'}. ${gioTxt(c)}.${c.gc?`<small>${c.gc}</small>`:''}</div>`;
+
+function card(c){const p=pct(c);return `<a class="card" href="#${c.id}"><div class="cover" style="background:${c.bg}"><span class="code">${c.code}</span>${c.L||c.ln?'':'<span class="soon">Sắp có bài học</span>'}${ICON[c.ic]}</div><div class="cbody"><span class="tag">${c.g}</span><h3>${c.name}</h3><div class="meta"><span>${c.ln?c.nb+' bài':(c.L?c.L.length+' bài':'Đang soạn')}</span><span>${c.ln?c.gio:'24 tiết'}</span></div><div class="gio-c">${gioTxt(c)}</div><div class="prog"><div class="bar"><i style="width:${p}%"></i></div>${p}%</div><span class="go">${c.L||c.ln?(p?'Học tiếp':'Vào học ngay'):'Xem khóa học'} ›</span></div></a>`}
 
 function home(mine){
 const gs=['Tất cả','Khóa dài hạn','Nuôi cấy','Nhuộm soi','Huyết thanh học','Kháng sinh đồ'];
@@ -290,7 +297,7 @@ const body=c.L?`<div class="lessons">${c.L.map((l,i)=>{const d=done(c,i);return 
 <a class="les" href="#${c.id}-on" style="border:2px solid var(--amb)"><span class="num" style="background:var(--amb);color:#1d1719">★</span><span><small>Tổng hợp</small><h3>Ôn tập toàn khóa: 15 câu ngẫu nhiên</h3></span><span class="score">›</span></a>
 <p class="note">Học xong và làm hết câu hỏi của một bài thì bài đó được đánh dấu hoàn thành. Tiến độ lưu trên chính điện thoại hoặc máy tính đang dùng.</p></div>`:
 `<div class="lessons"><div class="q"><p>Bài học tự ôn tập của khóa này đang được soạn.</p>Trong lúc chờ, bạn vẫn đăng ký, điểm danh và làm bài test của khóa bằng các nút ở trên.</div></div>`;
-app.innerHTML=`<section class="chead" style="background:${c.bg}"><div class="wrap"><a class="back" href="#trang-chu">‹ Thư viện</a><h1>${c.code} · ${c.name}</h1><p>Lý thuyết + thực hành tại Khoa Vi sinh · 24 tiết · Điểm đạt 7/10</p><div class="acts">${acts}</div></div></section><div class="wrap">${body}</div>`;
+app.innerHTML=`<section class="chead" style="background:${c.bg}"><div class="wrap"><a class="back" href="#trang-chu">‹ Thư viện</a><h1>${c.code} · ${c.name}</h1><p>Lý thuyết + thực hành tại Khoa Vi sinh · 24 tiết · Điểm đạt 7/10</p><div class="acts">${acts}</div></div></section><div class="wrap">${ghiChuGio(c)}${body}</div>`;
 }
 
 function lesson(c,i,tab){
